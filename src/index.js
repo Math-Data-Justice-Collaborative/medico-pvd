@@ -1,3 +1,5 @@
+const createBasemap = require("./basemap");
+
 $(window).on("load", function () {
   //Trying to focus on the first item during scrolling
   // function isElementInView(element) {
@@ -23,15 +25,22 @@ $(window).on("load", function () {
   // });
 
 
-  //Add the search bar
-  $(document).ready(function() {
-      $('#search-input').on('keyup', function() {
-        var value = $(this).val().toLowerCase();
-        $('.chapter-container').filter(function() {
-          $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
-        });
+  // Retain the search highlighting and scrolling used by the published map.
+  $(document).ready(function () {
+    $("#search-input").on("keyup", function () {
+      const value = $(this).val().toLowerCase();
+      $(".chapter-container").each(function () {
+        const match = $(this).text().toLowerCase().includes(value);
+        $(this).toggle(match);
+        $(this).toggleClass("highlighted", match);
       });
+
+      const firstMatch = $(".chapter-container.highlighted").first();
+      if (firstMatch.length) {
+        $("html, body").animate({ scrollTop: firstMatch.offset().top - 100 }, 400);
+      }
     });
+  });
 
 
 
@@ -124,18 +133,6 @@ $(window).on("load", function () {
     return s;
   }
 
-  /**
-   * Loads the basemap and adds it to the map
-   */
-  function addBaseMap() {
-    var basemap = trySetting("_tileProvider", "Stamen.TonerLite");
-    L.tileLayer
-      .provider(basemap, {
-        maxZoom: 18,
-      })
-      .addTo(map);
-  }
-
   function initMap(options, chapters) {
 
 
@@ -158,7 +155,7 @@ $(window).on("load", function () {
     }
 
     // Load tiles
-    addBaseMap();
+    createBasemap(L, getSetting("_tileProvider")).addTo(map);
 
     // Add zoom controls if needed
     if (getSetting("_zoomControls") !== "off") {
@@ -609,7 +606,8 @@ $(window).on("load", function () {
 
           // Fly to the new marker destination if latitude and longitude exist
           if (c["Latitude"] && c["Longitude"]) {
-            var zoom = c["Zoom"] ? c["Zoom"] : CHAPTER_ZOOM;
+            const chapterZoom = Number.parseFloat(c["Zoom"]);
+            const zoom = Number.isFinite(chapterZoom) ? chapterZoom : CHAPTER_ZOOM;
             map.flyTo([c["Latitude"], c["Longitude"]], zoom, {
               animate: true,
               duration: 2, // default is 2 seconds
