@@ -4,13 +4,14 @@ This is a storymap of community resources in Providence, Rhode Island, built usi
 
 ## Build Process
 
-The regular version requires:
-1. Create a `.env` file where you define the `googleApiKey` and `googleDocURL`.
-2. Run `npm install` to install dependencies.
-3. Run `npm run build` to create the main `index.html` file to serve statically.
-4. Install Live Server extension, then you can open index.html with "Live View" in the lower left
+Use Node.js 24 for the build.
 
-For this file, go to actions menu in the top of the github and then build. 
+1. Create a local `.env` file with `googleApiKey` and `googleDocURL`.
+2. Run `npm ci` to install the locked dependencies.
+3. Run `npm test` and `npm run build-prod` to regenerate `dist/bundle.js`.
+4. Serve the repository locally to preview `index.html`. GitHub Pages serves the checked-in bundle.
+
+The Build production code workflow checks the dependency install and the build.
 
 ## Description
 
