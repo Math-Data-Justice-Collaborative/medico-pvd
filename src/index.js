@@ -1,4 +1,5 @@
 const createBasemap = require("./basemap");
+const correctClinicLocation = require("./clinic-location");
 
 $(window).on("load", function () {
   //Trying to focus on the first item during scrolling
@@ -134,6 +135,7 @@ $(window).on("load", function () {
   }
 
   function initMap(options, chapters) {
+    chapters = chapters.map(correctClinicLocation);
 
 
     createDocumentSettings(options);

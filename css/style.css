@@ -147,10 +147,6 @@ a.source:visited {
   opacity: 0.3;
 }
 
-.leaflet-control-attribution {
-  visibility: hidden;
-}
-
 .leaflet-marker-icon {
   opacity: 0.75;
 }
@@ -325,6 +321,12 @@ h2 {
 
 
 @media screen and (max-width: 768px) {
+  .leaflet-control-attribution {
+    max-width: calc(100vw - 12px);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+
   #search-bar {
     position: absolute;
     top: 10px;
